@@ -1,22 +1,69 @@
 import express from "express"
-const app=express();
+import "dotenv/config"
+import mongoose from "mongoose";
+import { Order } from "../models/Order.js";
+import { connectDB } from "../db/connection.js";
 
-const port=4002
+const app=express();
+const port=4002;
 
 app.get("/health",(req,res)=>{
-    res.status(200).json({service:"order_services", health:"UP"})
+
+    if(mongoose.connection.readyState===1)
+    {
+        return res.status(200).json({service:"order_service", health: "UP"})
+
+    }
+    return res.status(503).json({service:"order_service", health: "DOWN"})
+    
 })
 
-app.get("/orders",(req,res)=>{
-    res.json({
-        service:"order_services",
-        timestamp:new Date().toISOString(),
-        data:[
-            { orderId: "ORD-101", item: "Mechanical Keyboard", amount: 4500 },
-            { orderId: "ORD-102", item: "USB-C Hub", amount: 1800 },
-        ]
-    })
+app.get("/orders",async(req,res)=>{
+
+    try{
+        const filter={};
+    const status=req.query.status;
+
+    if(status && typeof status =="string")
+        filter.status=status.toUpperCase();
+
+    const orders=await Order.find(filter).sort({createdAt:-1}).limit(50);
+
+    const totalMatching=await Order.countDocuments(filter);
+    
+
+
+    res.json({service: "order_service",
+    timestamp:new Date().toISOString(),
+    data:orders,
+    size:orders.length,
+    totalMatching: totalMatching,
+})
+    }
+    catch(error)
+    {
+        console.error("Error fetching users:", error.message);
+    res.status(500).json({ error: "Failed to fetch users from database" });
+
+    }
+    
+   
+    
 
 })
-app.listen(port,()=>{
-    console.log(`Order Service running on http://localhost:${port}`)})
+
+const start=async()=>{
+    try{
+    await connectDB();
+    app.listen(port,()=>{
+    console.log(`Users Service running on http://localhost:${port}` )})
+        
+    }
+    catch(error)
+    {
+        console.error("error connecting database",error.message);
+        process.exit(1);
+    }
+
+}
+start();

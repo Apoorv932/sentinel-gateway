@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 const orderSchema = new mongoose.Schema({
    orderId:{type:String,required:true,unique:true},
-    email:{type:String,required:true},
+   customerEmail:{type:String,required:true},
     item:{type:String,required:true},
     amount:{type:Number,required:true},
     status:{type:String,enum:["PENDING", "SHIPPED", "DELIVERED"],default:"PENDING"},

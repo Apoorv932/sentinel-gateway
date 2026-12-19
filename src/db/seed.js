@@ -1,6 +1,6 @@
 import "dotenv/config";
 import mongoose from "mongoose";
-import { connectDB } from "./connect.js";
+import { connectDB } from "./connection.js";
 import { User } from "../models/User.js";
 import { Order } from "../models/Order.js";
 
