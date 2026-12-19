@@ -1,0 +1,25 @@
+{
+  "name": "sentinal-gateway",
+  "version": "1.0.0",
+  "description": "\"# Sentinel Gateway\"",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Apoorv932/sentinel-gateway.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Apoorv932/sentinel-gateway/issues"
+  },
+  "homepage": "https://github.com/Apoorv932/sentinel-gateway#readme",
+  "dependencies": {
+    "axios": "^1.22.0",
+    "express": "^5.3.0"
+  },
+  "type": "module"
+}
