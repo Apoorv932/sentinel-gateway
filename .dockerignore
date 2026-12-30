@@ -1,0 +1,27 @@
+# Dependencies (installed inside container via npm ci / npm install)
+node_modules
+npm-debug.log*
+
+# Environment secrets (pass at runtime via --env-file or docker-compose)
+.env
+.env.*
+
+# Git metadata
+.git
+.gitignore
+
+# Docker files
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# Logs & OS / editor files
+*.log
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+
+# Documentation
+README.md
+*.md

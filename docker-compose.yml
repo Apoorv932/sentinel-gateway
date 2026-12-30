@@ -1,0 +1,30 @@
+services:
+  users-service:
+    build: .
+    command: node src/services/user-services.js
+    ports:
+      - "4001:4001"
+    env_file:
+      - .env
+
+  orders-service:
+    build: .
+    command: node src/services/order-services.js
+    ports:
+      - "4002:4002"
+    env_file:
+      - .env
+
+  gateway:
+    build: .
+    command: node src/gateway/server.js
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      USERS_SERVICE_URL: http://users-service:4001
+      ORDERS_SERVICE_URL: http://orders-service:4002
+    depends_on:
+      - users-service
+      - orders-service

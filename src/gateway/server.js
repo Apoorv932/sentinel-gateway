@@ -14,9 +14,9 @@ app.use(express.json())
 
 //maping the services url
 
-const SERVICES={
-    orders: "http://localhost:4002",
-    users:"http://localhost:4001"
+const SERVICES = {
+    orders: process.env.ORDERS_SERVICE_URL || "http://localhost:4002",
+    users: process.env.USERS_SERVICE_URL || "http://localhost:4001"
 }
 
 const Breaker={
